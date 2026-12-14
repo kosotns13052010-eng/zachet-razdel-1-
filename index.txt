@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Зачёт по разделу 1 — Основы психологии</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5.0.0/index.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg-1: #0f0c29;
+    --bg-2: #302b63;
+    --bg-3: #24243e;
+    --accent: #7c5cff;
+    --accent-2: #00d4ff;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --card: rgba(255, 255, 255, 0.06);
+    --card-border: rgba(255, 255, 255, 0.12);
+  }
+  html, body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(124, 92, 255, 0.25), transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(0, 212, 255, 0.2), transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .app {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .screen {
+    display: none;
+    flex: 1;
+    padding: 32px 20px 40px;
+    animation: fadeIn 0.5s ease;
+  }
+  .screen.active { display: flex; flex-direction: column; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .container {
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  /* ===== Title Screen ===== */
+  .title-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 28px;
+  }
+  .logo {
+    width: 110px;
+    height: 110px;
+    border-radius: 28px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 60px rgba(124, 92, 255, 0.45);
+    animation: float 4s ease-in-out infinite;
+    position: relative;
+    overflow: hidden;
+  }
+  .logo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.25), transparent 60%);
+    pointer-events: none;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .psi-symbol {
+    font-family: 'Playfair Display', 'Times New Roman', serif;
+    font-size: 5.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: white;
+    text-shadow: 0 4px 20px rgba(255, 255, 255, 0.3);
+    position: relative;
+    z-index: 1;
+    margin-top: -6px;
+  }
+  .title-main {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    background: linear-gradient(135deg, #fff, #c7d2fe);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .title-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.6;
+  }
+  .title-meta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .chip {
+    padding: 8px 16px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    backdrop-filter: blur(10px);
+  }
+  .chip b { color: var(--accent-2); }
+
+  /* ===== Buttons ===== */
+  .btn {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #5b3fd9);
+    box-shadow: 0 10px 30px rgba(124, 92, 255, 0.35);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(124, 92, 255, 0.5);
+  }
+  .btn-secondary {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(10px);
+  }
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+  }
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--card-border);
+    color: var(--muted);
+  }
+  .btn-ghost:hover { color: var(--text); border-color: var(--accent); }
+  .btn-success {
+    background: linear-gradient(135deg, var(--success), #16a34a);
+    box-shadow: 0 10px 30px rgba(34, 197, 94, 0.35);
+  }
+  .btn-warning {
+    background: linear-gradient(135deg, var(--warning), #d97706);
+    box-shadow: 0 10px 30px rgba(245, 158, 11, 0.35);
+  }
+  .btn-warning:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(245, 158, 11, 0.5);
+  }
+  .btn-lg { padding: 18px 36px; font-size: 1.1rem; }
+  .btn:active { transform: translateY(0); }
+
+  /* ===== Header ===== */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .back-btn {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    color: var(--text);
+    padding: 10px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    backdrop-filter: blur(10px);
+  }
+  .back-btn:hover { background: rgba(255, 255, 255, 0.1); }
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+    font-weight: 700;
+  }
+
+  /* ===== Card ===== */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 28px;
+    backdrop-filter: blur(14px);
+  }
+
+  /* ===== Exam Start — промежуточный экран ===== */
+  .exam-start-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 32px;
+  }
+  .exam-start-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff, #c7d2fe);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .exam-start-sub {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 520px;
+    line-height: 1.6;
+  }
+  .choice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    width: 100%;
+    max-width: 720px;
+  }
+  .choice-card {
+    background: var(--card);
+    border: 2px solid var(--card-border);
+    border-radius: 24px;
+    padding: 40px 28px;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(14px);
+  }
+  .choice-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent, rgba(124, 92, 255, 0.12));
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+  .choice-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(124, 92, 255, 0.3);
+  }
+  .choice-card:hover::before { opacity: 1; }
+  .choice-card.questions:hover { border-color: var(--accent); }
+  .choice-card.terms:hover { border-color: var(--accent-2); }
+  .choice-icon {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 20px;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .choice-card.questions .choice-icon {
+    background: linear-gradient(135deg, var(--accent), #5b3fd9);
+    box-shadow: 0 14px 36px rgba(124, 92, 255, 0.4);
+  }
+  .choice-card.terms .choice-icon {
+    background: linear-gradient(135deg, var(--accent-2), #0ea5e9);
+    box-shadow: 0 14px 36px rgba(0, 212, 255, 0.4);
+  }
+  .choice-icon svg { width: 44px; height: 44px; }
+  .choice-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .choice-desc {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+  .choice-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--accent-2);
+    font-size: 0.95rem;
+  }
+  .choice-card.questions .choice-action { color: var(--accent); }
+
+  /* ===== Question Select ===== */
+  .question-display {
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 16px;
+    padding: 40px 24px;
+    background: linear-gradient(135deg, rgba(124, 92, 255, 0.1), rgba(0, 212, 255, 0.08));
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .question-display::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: conic-gradient(from 0deg, transparent, rgba(124, 92, 255, 0.3), transparent, rgba(0, 212, 255, 0.3), transparent);
+    animation: rotate 8s linear infinite;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .question-display.rolling::before { opacity: 1; }
+  @keyframes rotate {
+    to { transform: rotate(360deg); }
+  }
+  .question-number {
+    font-size: 0.9rem;
+    color: var(--accent-2);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 2.8vw, 1.8rem);
+    font-weight: 600;
+    line-height: 1.4;
+    max-width: 700px;
+  }
+  .question-placeholder {
+    color: var(--muted);
+    font-size: 1rem;
+    font-style: italic;
+  }
+  .randomizer-btn {
+    margin: 20px auto;
+    font-size: 1.1rem;
+    padding: 18px 40px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: 0 12px 36px rgba(124, 92, 255, 0.4);
+  }
+  .randomizer-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 16px 44px rgba(124, 92, 255, 0.55);
+  }
+  .action-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+
+  /* ===== Level Select ===== */
+  .level-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+  }
+  .level-card {
+    background: var(--card);
+    border: 2px solid var(--card-border);
+    border-radius: 20px;
+    padding: 32px 24px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .level-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent, rgba(124, 92, 255, 0.1));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .level-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 16px 40px rgba(124, 92, 255, 0.25);
+  }
+  .level-card:hover::before { opacity: 1; }
+  .level-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 16px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+  }
+  .level-1 .level-icon { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+  .level-2 .level-icon { background: linear-gradient(135deg, #22c55e, #0ea5e9); }
+  .level-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .level-max {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--accent-2);
+    margin-bottom: 12px;
+  }
+  .level-desc {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  /* ===== Level 1 Answer ===== */
+  .answer-card {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(239, 68, 68, 0.05));
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: 20px;
+    padding: 32px;
+  }
+  .answer-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: var(--warning);
+  }
+  .answer-card .task {
+    background: rgba(0, 0, 0, 0.2);
+    border-left: 3px solid var(--warning);
+    padding: 16px 20px;
+    border-radius: 0 12px 12px 0;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    font-size: 1.05rem;
+  }
+  .answer-card .hint {
+    color: var(--muted);
+    line-height: 1.6;
+    font-style: italic;
+    margin-bottom: 24px;
+  }
+
+  /* ===== Level 2 Test ===== */
+  .test-progress {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+  .progress-dot {
+    flex: 1;
+    height: 6px;
+    background: var(--card);
+    border-radius: 3px;
+    transition: all 0.3s;
+  }
+  .progress-dot.done { background: var(--success); }
+  .progress-dot.current { background: var(--accent); }
+  .progress-dot.wrong { background: var(--danger); }
+  .test-question {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  .test-question-num {
+    font-size: 0.85rem;
+    color: var(--accent-2);
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+  }
+  .test-question-text {
+    font-size: 1.15rem;
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+  .test-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .test-option {
+    padding: 16px;
+    background: var(--card);
+    border: 2px solid var(--card-border);
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    transition: all 0.2s;
+  }
+  .test-option.yes:hover { border-color: var(--success); background: rgba(34, 197, 94, 0.1); }
+  .test-option.no:hover { border-color: var(--danger); background: rgba(239, 68, 68, 0.1); }
+  .test-option.correct {
+    background: rgba(34, 197, 94, 0.2);
+    border-color: var(--success);
+    color: var(--success);
+  }
+  .test-option.wrong {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+  .test-option:disabled { cursor: default; }
+
+  .result-card {
+    text-align: center;
+    padding: 40px 24px;
+  }
+  .result-score {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin: 16px 0;
+  }
+  .result-label {
+    color: var(--muted);
+    font-size: 1.1rem;
+    margin-bottom: 24px;
+  }
+
+  /* ===== Terms ===== */
+  .terms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .term-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 32px 24px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .term-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  }
+  .term-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 30px rgba(124, 92, 255, 0.2);
+  }
+  .term-num {
+    font-size: 0.8rem;
+    color: var(--accent-2);
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    margin-bottom: 12px;
+  }
+  .term-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .terms-nav {
+    margin-top: 28px;
+    padding: 24px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    backdrop-filter: blur(14px);
+  }
+  .terms-nav .action-row {
+    margin-top: 0;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 600px) {
+    .screen { padding: 20px 14px 32px; }
+    .card { padding: 20px; }
+    .test-options { grid-template-columns: 1fr; }
+    .question-display { padding: 28px 18px; min-height: 180px; }
+    .randomizer-btn { padding: 14px 28px; font-size: 1rem; }
+    .level-card { padding: 24px 18px; }
+    .term-card { padding: 24px 18px; min-height: 130px; }
+    .term-name { font-size: 1.25rem; }
+    .choice-card { padding: 32px 20px; }
+    .choice-icon { width: 72px; height: 72px; }
+    .choice-icon svg { width: 38px; height: 38px; }
+    .answer-card { padding: 22px; }
+    .psi-symbol { font-size: 4.5rem; }
+    .logo { width: 96px; height: 96px; }
+  }
+
+  /* ===== Animations ===== */
+  .pop { animation: pop 0.4s ease; }
+  @keyframes pop {
+    0% { transform: scale(0.9); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===================== ТИТУЛЬНЫЙ ЭКРАН ===================== -->
+  <section id="screen-title" class="screen active">
+    <div class="container">
+      <div class="title-wrap">
+        <div class="logo">
+          <span class="psi-symbol">Ψ</span>
+        </div>
+        <h1 class="title-main">Зачёт по разделу 1</h1>
+        <p class="title-sub">Учебная дисциплина «Основы психологии». Интерактивная платформа для подготовки и проведения устного опроса.</p>
+        <div class="title-meta">
+          <div class="chip"><b>10</b> теоретических вопросов</div>
+          <div class="chip"><b>2</b> уровня сложности</div>
+          <div class="chip"><b>9</b> терминов</div>
+        </div>
+        <div class="action-row">
+          <button class="btn btn-primary btn-lg" onclick="showScreen('screen-exam-start')">
+            Начать зачёт
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ЭКРАН ВЫБОРА: ВОПРОС ИЛИ ТЕРМИНЫ ===================== -->
+  <section id="screen-exam-start" class="screen">
+    <div class="container">
+      <div class="header">
+        <button class="back-btn" onclick="showScreen('screen-title')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          На главную
+        </button>
+        <h2 class="page-title">Что выбираем?</h2>
+        <div style="width:100px"></div>
+      </div>
+
+      <div class="exam-start-wrap">
+        <h3 class="exam-start-title">Выберите этап зачёта</h3>
+        <p class="exam-start-sub">Студент может выбрать теоретический вопрос или ответить на термины. Каждый этап оценивается отдельно.</p>
+
+        <div class="choice-grid">
+          <div class="choice-card questions" onclick="showScreen('screen-question-select')">
+            <div class="choice-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+            <div class="choice-title">Выбрать вопрос</div>
+            <div class="choice-desc">Случайный вопрос из 10 теоретических. Далее — выбор уровня сложности.</div>
+            <div class="choice-action">
+              Перейти
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </div>
+          </div>
+
+          <div class="choice-card terms" onclick="showScreen('screen-terms-select')">
+            <div class="choice-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+            </div>
+            <div class="choice-title">Выбрать термины</div>
+            <div class="choice-desc">Случайным образом будут выбраны 3 термина из 9.</div>
+            <div class="choice-action">
+              Перейти
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ВЫБОР ВОПРОСА ===================== -->
+  <section id="screen-question-select" class="screen">
+    <div class="container">
+      <div class="header">
+        <button class="back-btn" onclick="showScreen('screen-exam-start')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Назад
+        </button>
+        <h2 class="page-title">Теоретический вопрос</h2>
+        <button class="back-btn" onclick="showScreen('screen-terms-select')">
+          Термины
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <div class="question-display" id="questionDisplay">
+        <div class="question-placeholder">Нажмите кнопку, чтобы выбрать случайный вопрос</div>
+      </div>
+
+      <button class="btn randomizer-btn" onclick="rollQuestion()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+        Выбрать вопрос
+      </button>
+
+      <div class="action-row" id="questionActions" style="display:none;">
+        <button class="btn btn-primary btn-lg" onclick="showScreen('screen-level-select')">
+          Выбрать уровень
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ВЫБОР УРОВНЯ ===================== -->
+  <section id="screen-level-select" class="screen">
+    <div class="container">
+      <div class="header">
+        <button class="back-btn" onclick="showScreen('screen-question-select')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          К выбору вопроса
+        </button>
+        <h2 class="page-title">Выбор уровня</h2>
+        <div style="width:100px"></div>
+      </div>
+
+      <div class="card" style="margin-bottom: 20px;">
+        <div style="font-size:0.85rem; color:var(--muted); margin-bottom:6px; letter-spacing:0.1em; text-transform:uppercase;">Ваш вопрос</div>
+        <div id="levelQuestionText" style="font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:600;"></div>
+      </div>
+
+      <div class="level-cards">
+        <div class="level-card level-1" onclick="selectLevel(1)">
+          <div class="level-icon">1</div>
+          <div class="level-title">Уровень 1</div>
+          <div class="level-max">Максимум 5 баллов</div>
+          <div class="level-desc">Устный ответ по полной формулировке вопроса. Педагог слушает и оценивает.</div>
+        </div>
+        <div class="level-card level-2" onclick="selectLevel(2)">
+          <div class="level-icon">2</div>
+          <div class="level-title">Уровень 2</div>
+          <div class="level-max">Максимум 4 балла</div>
+          <div class="level-desc">Тест из 7 вопросов «Да / Нет» по выбранной теме.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== УРОВЕНЬ 1 — УСТНЫЙ ОТВЕТ ===================== -->
+  <section id="screen-level1" class="screen">
+    <div class="container">
+      <div class="header">
+        <button class="back-btn" onclick="showScreen('screen-level-select')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Назад
+        </button>
+        <h2 class="page-title">Уровень 1 · Устный ответ</h2>
+        <div style="width:100px"></div>
+      </div>
+
+      <div class="answer-card">
+        <h3 id="l1Title"></h3>
+        <div class="task" id="l1Task"></div>
+        <p class="hint">Студент готовится и даёт устный ответ. Педагог слушает и оценивает.</p>
+
+        <div class="action-row">
+          <button class="btn btn-ghost" onclick="showScreen('screen-question-select')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            К выбору вопроса
+          </button>
+          <button class="btn btn-warning" onclick="showScreen('screen-level-select')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+            Сменить уровень
+          </button>
+          <button class="btn btn-secondary" onclick="showScreen('screen-terms-select')">
+            К терминам
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+          <button class="btn btn-success" onclick="finishLevel1()">
+            Завершить
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== УРОВЕНЬ 2 — ТЕСТ ===================== -->
+  <section id="screen-level2" class="screen">
+    <div class="container">
+      <div class="header">
+        <button class="back-btn" onclick="confirmExit()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Назад
+        </button>
+        <h2 class="page-title">Уровень 2 · Тест</h2>
+        <div style="width:100px"></div>
+      </div>
+
+      <div class="test-progress" id="testProgress"></div>
+      <div id="testContent"></div>
+    </div>
+  </section>
+
+  <!-- ===================== ВЫБОР ТЕРМИНОВ ===================== -->
+  <section id="screen-terms-select" class="screen">
+    <div class="container">
+      <div class="header">
+        <button class="back-btn" onclick="showScreen('screen-exam-start')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Назад
+        </button>
+        <h2 class="page-title">Термины</h2>
+        <button class="back-btn" onclick="showScreen('screen-question-select')">
+          К вопросам
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <div class="card" style="text-align:center;">
+        <p style="color:var(--muted); line-height:1.6; margin-bottom:20px;">
+          Случайным образом будут выбраны <b style="color:var(--accent-2);">3 термина из 9</b>.<br>
+          Студент даёт устный ответ по каждому термину.
+        </p>
+        <button class="btn randomizer-btn" onclick="rollTerms()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+          Выбрать 3 термина
+        </button>
+      </div>
+
+      <div id="termsResult"></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* ================= ДАННЫЕ ================= */
+
+const questions = [
+  {
+    num: 1,
+    title: "Психология как наука",
+    short: "Психология как наука (определение, объект, предмет, задачи, отрасли)",
+    task: "Рассказать: определение и этимологию; что такое объект и предмет; перечислить задачи; назвать фундаментальные и прикладные отрасли и в чём их различие."
+  },
+  {
+    num: 2,
+    title: "История становления психологии",
+    short: "История становления психологии (4 этапа с кратким пояснением)",
+    task: "Рассказать: назвать 4 этапа; по каждому — основная идея, метод, ключевые персоналии/события; событие начала научной психологии; как менялся предмет."
+  },
+  {
+    num: 3,
+    title: "Отличия психики человека от животных",
+    short: "Отличия психики человека от животных (перечислить и 2 пояснить на примерах)",
+    task: "Рассказать: перечислить отличия; выбрать два и пояснить на примерах."
+  },
+  {
+    num: 4,
+    title: "Общая характеристика психических процессов",
+    short: "Общая характеристика психических процессов (определение, суть, функции, что делает учитель и т.д.)",
+    task: "Рассказать: определение; суть; группы процессов; функции; что делает учитель."
+  },
+  {
+    num: 5,
+    title: "Психические свойства",
+    short: "Психические свойства",
+    task: "Рассказать: определение; суть; чем представлены; роль; что делает учитель."
+  },
+  {
+    num: 6,
+    title: "Психические состояния",
+    short: "Психические состояния",
+    task: "Рассказать: определение; суть; чем представлены; роль; что делает учитель."
+  },
+  {
+    num: 7,
+    title: "Психические образования",
+    short: "Психические образования",
+    task: "Рассказать: определение; суть; чем представлены; роль; что делает учитель."
+  },
+  {
+    num: 8,
+    title: "Функциональная асимметрия полушарий мозга",
+    short: "Функциональная асимметрия полушарий мозга и её учёт в образовательном процессе",
+    task: "Рассказать: определение; когда формируется; физиологическую основу; функции полушарий; типы по Павлову; межполушарные связи; приёмы развития на уроке; сравнение «Логик» и «Художник»; педагогический вывод."
+  },
+  {
+    num: 9,
+    title: "Деятельность: определение, сущность и структура",
+    short: "Деятельность: определение, сущность и структура (по А. Н. Леонтьеву)",
+    task: "Рассказать: определение; отличие от животных; характеристики; структура; личностный смысл."
+  },
+  {
+    num: 10,
+    title: "Теория деятельности и её значение для педагога",
+    short: "Теория деятельности и её значение для педагога: вклад Выготского, Леонтьева, Рубинштейна",
+    task: "Рассказать: предпосылки; Выготский — опосредование; Леонтьев — деятельность и действие; Рубинштейн — единство сознания и деятельности; тезис; выводы для педагога."
+  }
+];
+
+const level2Tests = {
+  1: [
+    { q: "Психология изучает закономерности возникновения, развития и функционирования психики и психической деятельности.", a: true },
+    { q: "Объектом психологии является только сознание человека, а поведение и бессознательное в объект не входят.", a: false },
+    { q: "Предмет психологии — это психика и психические явления в их взаимосвязи и развитии.", a: true },
+    { q: "Фундаментальные отрасли психологии решают преимущественно прикладные задачи, связанные с практикой.", a: false },
+    { q: "Педагогическая психология относится к прикладным отраслям психологии.", a: true },
+    { q: "Этимологически слово «психология» означает «наука о душе».", a: true },
+    { q: "Задачи психологии включают описание, объяснение, прогнозирование и коррекцию психических явлений.", a: true }
+  ],
+  2: [
+    { q: "Первым этапом становления психологии является психология как наука о душе.", a: true },
+    { q: "На этапе психологии как науки о сознании основным методом была интроспекция.", a: true },
+    { q: "Началом научной психологии принято считать открытие В. Вундтом первой экспериментальной психологической лаборатории в 1879 г.", a: true },
+    { q: "На этапе психологии как науки о поведении предметом изучения стало бессознательное.", a: false },
+    { q: "Бихевиоризм связан с этапом, на котором предметом психологии стало поведение.", a: true },
+    { q: "В истории психологии предмет менялся: душа → сознание → поведение → психика.", a: true },
+    { q: "Психоанализ возник на этапе психологии как науки о душе.", a: false }
+  ],
+  3: [
+    { q: "Главное отличие психики человека от психики животных — наличие сознания.", a: true },
+    { q: "Животные способны к абстрактному мышлению и понятийной речи.", a: false },
+    { q: "Инстинкты являются отличием психики человека от психики животных.", a: false },
+    { q: "Речь и передача культурного опыта — важное отличие психики человека от психики животных.", a: true },
+    { q: "Человек способен к целенаправленному труду и изготовлению орудий труда.", a: true },
+    { q: "Психика животных полностью тождественна психике человека.", a: false },
+    { q: "Способность человека отражать действительность в понятиях, суждениях и умозаключениях называется мышлением.", a: true }
+  ],
+  4: [
+    { q: "Психические процессы обеспечивают первичное отражение и переработку информации.", a: true },
+    { q: "Темперамент относится к психическим процессам.", a: false },
+    { q: "Психические процессы делятся на познавательные, эмоциональные и волевые.", a: true },
+    { q: "Ощущение, восприятие, память и мышление являются познавательными психическими процессами.", a: true },
+    { q: "Отражательная функция психических процессов состоит в отражении объектов и явлений окружающего мира.", a: true },
+    { q: "Учитель не должен учитывать психические процессы учащихся при организации обучения.", a: false },
+    { q: "Психические процессы — это устойчивые индивидуальные особенности личности.", a: false }
+  ],
+  5: [
+    { q: "Психические свойства — это устойчивые индивидуальные особенности личности.", a: true },
+    { q: "Темперамент относится к психическим свойствам.", a: true },
+    { q: "Психические свойства — это временные состояния, быстро меняющиеся под влиянием ситуации.", a: false },
+    { q: "Внимание является психическим свойством личности.", a: false },
+    { q: "Направленность, темперамент, характер и способности — примеры психических свойств.", a: true },
+    { q: "Психические свойства учитываются учителем при индивидуальном подходе к учащимся.", a: true },
+    { q: "Психические свойства полностью совпадают с психическими процессами.", a: false }
+  ],
+  6: [
+    { q: "Психические состояния отражают текущее внутреннее состояние человека и его отношение к ситуации.", a: true },
+    { q: "Утомление относится к психическим состояниям.", a: true },
+    { q: "Психические состояния отличаются такой же устойчивостью, как и психические свойства.", a: false },
+    { q: "Стресс — это состояние повышенной эмоциональной напряжённости, возникающее в сложной ситуации.", a: true },
+    { q: "Характер является психическим состоянием.", a: false },
+    { q: "Учитель должен учитывать психические состояния учащихся, создавая благоприятный эмоциональный климат и регулируя нагрузку.", a: true },
+    { q: "Психические состояния — это прижизненно формируемые знания, умения и навыки.", a: false }
+  ],
+  7: [
+    { q: "Психические образования формируются прижизненно в процессе обучения и воспитания.", a: true },
+    { q: "Знания, умения и навыки относятся к психическим образованиям.", a: true },
+    { q: "Темперамент является психическим образованием.", a: false },
+    { q: "Навык — это освоенный способ выполнения действия, доведённый до автоматизма.", a: true },
+    { q: "Психические образования являются результатом обучения и воспитания.", a: true },
+    { q: "Психические образования заменяют собой психические процессы.", a: false },
+    { q: "Психические образования относятся только к физиологическим процессам.", a: false }
+  ],
+  8: [
+    { q: "Функциональная асимметрия полушарий — это распределение психических функций между левым и правым полушариями.", a: true },
+    { q: "У «художника» по Павлову ведущим является правое полушарие.", a: true },
+    { q: "Функциональная асимметрия полушарий формируется прижизненно, в процессе онтогенеза.", a: true },
+    { q: "Тип «художник» по Павлову характеризуется преобладанием первой сигнальной системы.", a: false },
+    { q: "Тип «мыслитель» по Павлову связан с преобладанием второй сигнальной системы.", a: true },
+    { q: "Педагогический вывод из учёта асимметрии — всех учащихся нужно учить одинаково, не учитывая индивидуальные особенности.", a: false },
+    { q: "Межполушарные связи играют роль в интеграции функций полушарий.", a: true }
+  ],
+  9: [
+    { q: "Деятельность — это форма активности человека, направленная на познание и преобразование окружающего мира.", a: true },
+    { q: "Деятельность человека, в отличие от активности животных, носит сознательный и целенаправленный характер.", a: true },
+    { q: "По А. Н. Леонтьеву структура деятельности включает деятельность, действие и операцию.", a: true },
+    { q: "Личностное значение мотива для человека в деятельности называется личностным смыслом.", a: true },
+    { q: "Единицей анализа деятельности по Леонтьеву является мотив.", a: false },
+    { q: "Деятельность человека полностью сводится к инстинктам.", a: false },
+    { q: "Цель, мотив, действие и операция — элементы структуры деятельности.", a: true }
+  ],
+  10: [
+    { q: "С. Л. Рубинштейн сформулировал принцип единства сознания и деятельности.", a: true },
+    { q: "Вклад Л. С. Выготского в теорию деятельности связан с идеей опосредования психических процессов.", a: true },
+    { q: "А. Н. Леонтьев разработал теорию деятельности и ввёл понятие «личностный смысл».", a: true },
+    { q: "Тезис Рубинштейна: сознание не только проявляется, но и формируется в деятельности.", a: true },
+    { q: "Теория деятельности для педагога означает, что ученик должен быть пассивным объектом обучения.", a: false },
+    { q: "Теория деятельности ориентирует педагога на активность самого учащегося в обучении.", a: true },
+    { q: "Л. С. Выготский разработал теорию деятельности и ввёл понятие «личностный смысл».", a: false }
+  ]
+};
+
+const terms = [
+  "Психология",
+  "Психика",
+  "Сознание",
+  "Психические процессы",
+  "Психические свойства",
+  "Психические состояния",
+  "Психические образования",
+  "Функциональная асимметрия полушарий мозга",
+  "Деятельность"
+];
+
+/* ================= СОСТОЯНИЕ ================= */
+let currentQuestion = null;
+let currentLevel = null;
+let testIndex = 0;
+let testScore = 0;
+let testAnswers = [];
+let selectedTerms = [];
+
+/* ================= НАВИГАЦИЯ ================= */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ================= РАНДОМАЙЗЕР ВОПРОСА ================= */
+function rollQuestion() {
+  const display = document.getElementById('questionDisplay');
+  const actions = document.getElementById('questionActions');
+  actions.style.display = 'none';
+  display.classList.add('rolling');
+
+  let count = 0;
+  const maxCount = 14;
+  const interval = setInterval(() => {
+    const rand = questions[Math.floor(Math.random() * questions.length)];
+    display.innerHTML = `
+      <div class="question-number">Вопрос ${rand.num} из 10</div>
+      <div class="question-text">${rand.short}</div>
+    `;
+    count++;
+    if (count >= maxCount) {
+      clearInterval(interval);
+      currentQuestion = rand;
+      display.classList.remove('rolling');
+      display.classList.add('pop');
+      setTimeout(() => display.classList.remove('pop'), 400);
+      actions.style.display = 'flex';
+    }
+  }, 80);
+}
+
+/* ================= ВЫБОР УРОВНЯ ================= */
+function selectLevel(level) {
+  currentLevel = level;
+  document.getElementById('levelQuestionText').textContent = `${currentQuestion.num}. ${currentQuestion.short}`;
+  if (level === 1) {
+    document.getElementById('l1Title').textContent = `Вопрос ${currentQuestion.num}. ${currentQuestion.title}`;
+    document.getElementById('l1Task').textContent = currentQuestion.task;
+    showScreen('screen-level1');
+  } else {
+    startTest();
+  }
+}
+
+/* ================= УРОВЕНЬ 1 ================= */
+function finishLevel1() {
+  if (confirm('Завершить устный ответ?')) {
+    showScreen('screen-exam-start');
+  }
+}
+
+/* ================= УРОВЕНЬ 2 — ТЕСТ ================= */
+function startTest() {
+  testIndex = 0;
+  testScore = 0;
+  testAnswers = [];
+  showScreen('screen-level2');
+  renderTestProgress();
+  renderTestQuestion();
+}
+
+function renderTestProgress() {
+  const container = document.getElementById('testProgress');
+  container.innerHTML = '';
+  for (let i = 0; i < 7; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'progress-dot';
+    if (i < testIndex) {
+      dot.classList.add(testAnswers[i] ? 'done' : 'wrong');
+    } else if (i === testIndex) {
+      dot.classList.add('current');
+    }
+    container.appendChild(dot);
+  }
+}
+
+function renderTestQuestion() {
+  const test = level2Tests[currentQuestion.num];
+  const item = test[testIndex];
+  const container = document.getElementById('testContent');
+  container.innerHTML = `
+    <div class="test-question pop">
+      <div class="test-question-num">Вопрос ${testIndex + 1} из 7</div>
+      <div class="test-question-text">${item.q}</div>
+      <div class="test-options">
+        <button class="test-option yes" onclick="answerTest(true)">✓ Да</button>
+        <button class="test-option no" onclick="answerTest(false)">✗ Нет</button>
+      </div>
+    </div>
+  `;
+}
+
+function answerTest(answer) {
+  const test = level2Tests[currentQuestion.num];
+  const item = test[testIndex];
+  const correct = answer === item.a;
+  if (correct) testScore++;
+  testAnswers.push(correct);
+
+  const buttons = document.querySelectorAll('.test-option');
+  buttons.forEach(b => {
+    b.disabled = true;
+    const isYes = b.classList.contains('yes');
+    if (isYes === item.a) b.classList.add('correct');
+    else if (isYes === answer && !correct) b.classList.add('wrong');
+  });
+
+  renderTestProgress();
+
+  setTimeout(() => {
+    testIndex++;
+    if (testIndex >= 7) {
+      showTestResult();
+    } else {
+      renderTestProgress();
+      renderTestQuestion();
+    }
+  }, 1200);
+}
+
+function showTestResult() {
+  // Шкала: 7,6 правильных = 4; 5,4 = 3; 3 и менее = 2
+  let grade;
+  if (testScore >= 6) grade = 4;
+  else if (testScore >= 4) grade = 3;
+  else grade = 2;
+
+  const container = document.getElementById('testContent');
+  container.innerHTML = `
+    <div class="card result-card pop">
+      <div style="font-size:0.9rem; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase;">Результат теста</div>
+      <div class="result-score">${testScore} / 7</div>
+      <div class="result-label">Правильных ответов · Оценка: <b style="color:var(--accent-2)">${grade} из 4</b></div>
+      <div class="action-row">
+        <button class="btn btn-ghost" onclick="showScreen('screen-exam-start')">К выбору этапа</button>
+        <button class="btn btn-secondary" onclick="showScreen('screen-terms-select')">К терминам</button>
+        <button class="btn btn-primary" onclick="startTest()">Пройти ещё раз</button>
+      </div>
+    </div>
+  `;
+  renderTestProgress();
+}
+
+function confirmExit() {
+  if (testIndex > 0 && testIndex < 7) {
+    if (confirm('Вы уверены? Прогресс теста будет потерян.')) {
+      showScreen('screen-level-select');
+    }
+  } else {
+    showScreen('screen-level-select');
+  }
+}
+
+/* ================= ТЕРМИНЫ ================= */
+function rollTerms() {
+  const container = document.getElementById('termsResult');
+  container.innerHTML = '<div class="card" style="text-align:center;"><div class="question-placeholder">Выбираем термины...</div></div>';
+
+  const shuffled = [...terms].sort(() => Math.random() - 0.5);
+  selectedTerms = shuffled.slice(0, 3);
+
+  setTimeout(() => {
+    let html = '<div class="terms-grid">';
+    selectedTerms.forEach((name, i) => {
+      html += `
+        <div class="term-card pop" style="animation-delay:${i * 0.1}s">
+          <div class="term-num">ТЕРМИН ${i + 1}</div>
+          <div class="term-name">${name}</div>
+        </div>
+      `;
+    });
+    html += '</div>';
+    html += `
+      <div class="terms-nav">
+        <div class="action-row">
+          <button class="btn btn-ghost" onclick="showScreen('screen-exam-start')">К выбору этапа</button>
+          <button class="btn btn-secondary" onclick="showScreen('screen-question-select')">К вопросам</button>
+          <button class="btn btn-primary" onclick="rollTerms()">Выбрать другие</button>
+        </div>
+      </div>
+    `;
+    container.innerHTML = html;
+  }, 600);
+}
+</script>
+</body>
+</html>
